@@ -1,6 +1,25 @@
 import streamlit as st
 
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+# 1. 웹 앱 타이틀 설정
+st.title("🧪 원소 정보 조회 앱")
+st.write("원자번호를 입력하면 원소 이름과 분류를 확인하실 수 있습니다.")
+
+# 2. 원본 데이터 리스트 정의
+elements = ["수소", "헬륨", "리튬", "베릴륨", "붕소", "탄소", "질소", "산소", "플루오린", "네온"]
+types = ["비금속", "비금속", "금속", "금속", "준금속", "비금속", "비금속", "비금속", "비금속", "비금속"]
+
+# 3. 스트림릿 숫자 입력 위젯 (사용자가 직접 숫자를 입력하거나 +/- 버튼으로 조절 가능)
+# 원본 코드의 예외 처리(1~10을 벗어난 경우)를 테스트해볼 수 있도록 범위를 0~15로 열어두었습니다.
+number = st.number_input("원자번호를 입력하세요:", min_value=0, max_value=15, value=1, step=1)
+
+# 4. 조건문 및 결과 출력 로직
+if 1 <= number <= 10:
+    # 결과를 시각적으로 깔끔하게 보여주기 위해 st.success와 st.info 활용
+    st.success(f"**원소:** {elements[number - 1]}")
+    st.info(f"**분류:** {types[number - 1]}")
+else:
+    # 1~10을 벗어난 숫자가 입력되었을 때 경고 메시지 출력
+    st.error("⚠️ 1~10 사이의 숫자를 입력하세요")
+
+# 💡 팁 안내
+st.caption("ℹ️ 웹 앱 특성상 사용자가 숫자를 변경하는 것만으로 계속 조회가 가능하므로, '계속하시겠습니까?' 절차는 생략되었습니다.")
